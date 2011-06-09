@@ -15,7 +15,7 @@ sudo easy_install -U gunicorn
 
 * Add 'gunicorn' to your installed apps  
 * python manage.py run_gunicorn --config ../gunicornConf.py --daemon
-* kill -HUP \`cat /home/ec2-user/Webolith/gunicorn.pid\`  to reload new configuration/new code
+* kill -HUP \`cat /home/ec2-user/webolith/gunicorn.pid\`  to reload new configuration/new code
 
 sudo yum install nginx  
 
