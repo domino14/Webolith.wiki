@@ -135,3 +135,4 @@ Make sure to install every dependency listed here: https://github.com/nathanborr
 
 ***
 For django-assets, need to install this with setup.py install: https://github.com/miracle2k/webassets
+and this: https://github.com/zacharyvoase/cssmin
