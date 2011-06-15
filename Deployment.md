@@ -132,3 +132,6 @@ sudo easy_install gevent
 ***
 For blog app, need a lot more dependencies. Just install this: https://github.com/nathanborror/django-basic-apps with setup.py install, USING THIS SETUP.PY SCRIPT, https://github.com/azuer88/django-basic-apps/blob/c757ee207b4e699ddf2c4cd00bb495d9a3b65ca9/setup.py  
 Make sure to install every dependency listed here: https://github.com/nathanborror/django-basic-apps#readme
+
+***
+For django-assets, need to install this with setup.py install: https://github.com/miracle2k/webassets
