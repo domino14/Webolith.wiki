@@ -36,7 +36,7 @@ Almost all of the above packages can be installed with pip install Django==1.3 (
 ### Other requirements
 
 * MySQL (yum install mysql). Create a user and a database named djAerolith and grant access to user for this database. grant all on djAerolith.* to aerolith@localhost;  
-* .db files for lexica created by my Aerolith desktop program (will translate these over to Python or make them easier to package in the near future). Use wordDbPopulator.py with these to populate Django databases.  
+* dbCreator needs Qt (4.7+, probably lower will work) to create the MySQL alphagram/word/lexicon "dump" files that can be loaded in with LOAD DATA INFILE. I will probably host these too in the future.
 
 ## Serving the app
 nginx, gunicorn:
