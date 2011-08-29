@@ -1,23 +1,48 @@
 The following are some notes from deploying webolith on an AWS instance.
 
-Requirements:  
-* Django 1.3 or greater (wget the source from the django project site and install it)  
+## Requirements:  
+### Use pip and virtualenv!
+Here is my "pip freeze" file. It is recommended that you install pip, and use virtualenv to create a virtual environment for this installation. This currently has been tested and runs with Python 2.6.6 but I don't see why it wouldn't work for later versions.
+
+    BeautifulSoup==3.2.0
+    Django==1.3
+    Fabric==1.2.0
+    Markdown==2.0.1
+    MySQL-python==1.2.3
+    South==0.7.3
+    cssmin==0.1.4
+    django-basic-apps==0.7
+    django-registration==0.8-alpha-1
+    django-tagging==0.3.1
+    gunicorn==0.12.2
+    paramiko==1.7.7.1
+    pycrypto==2.3
+    python-dateutil==2.0
+    recaptcha-client==1.0.6
+    webassets==0.5
+    wsgiref==0.1.2
+
+Almost all of the above packages can be installed with pip install Django==1.3 (for example), EXCEPT for the following:
+
+* django-registration from https://bitbucket.org/ubernostrum/django-registration/   -- pip only has 0.7 as of this writing, but you need 0.8-alpha-1 for post-registration signals
+* django-basic-apps: Just install this: https://github.com/nathanborror/django-basic-apps with setup.py install, USING THIS SETUP.PY SCRIPT, https://github.com/azuer88/django-basic-apps/blob/c757ee207b4e699ddf2c4cd00bb495d9a3b65ca9/setup.py  
+ These apps are only used for the blog app. If you wish to have a stand-alone aerolith app, you'll need to remove the blog app from the INSTALLED_APPS in settings.py
+* MySQL-python might give you some problems if you're on a Mac, but hopefully not. I think your Python and MySQL installations should have the same architecture (32 or 64 bit). If they don't, you might have to do some lipo nonsense.
+
+### Other requirements
+
 * MySQL (yum install mysql). Create a user and a database named djAerolith and grant access to user for this database. grant all on djAerolith.* to aerolith@localhost;  
-* yum install MySQLdb -- this is the Python MySQL interface  
-* django-registration from https://bitbucket.org/ubernostrum/django-registration/  
 * .db files for lexica created by my Aerolith desktop program (will translate these over to Python or make them easier to package in the near future). Use wordDbPopulator.py with these to populate Django databases.  
 
+## Serving the app
 nginx, gunicorn:
 
 http://ericholscher.com/blog/2010/aug/16/lessons-learned-dash-easy-django-deployment/
 
-sudo easy_install -U gunicorn  
-
-* Add 'gunicorn' to your installed apps  
 * python manage.py run_gunicorn --config ../gunicornConf.py --daemon
 * kill -HUP \`cat /home/ec2-user/webolith/gunicorn.pid\`  to reload new configuration/new code
 
-sudo yum install nginx  
+sudo yum install nginx  (or another way of installing nginx. you don't need nginx unless you are deploying to a web server -- for local testing, gunicorn or even Django's manage.py runserver is fine)
 
 nginx start: sudo /etc/init.d/nginx start  
 conf file is at /etc/nginx/nginx.conf
@@ -123,19 +148,3 @@ my nginx conf file:
 
     }
 
-also, install gevent in order to have gunicorn async workers (some of my requests take a bit of time, may want to limit this or handle it more gracefully - async may be the way)  
-sudo yum install libevent  
-sudo yum install libevent-devel  
-sudo yum install python-devel  
-sudo easy_install gevent  
-
-***
-For blog app, need a lot more dependencies. Just install this: https://github.com/nathanborror/django-basic-apps with setup.py install, USING THIS SETUP.PY SCRIPT, https://github.com/azuer88/django-basic-apps/blob/c757ee207b4e699ddf2c4cd00bb495d9a3b65ca9/setup.py  
-Make sure to install every dependency listed here: https://github.com/nathanborror/django-basic-apps#readme
-
-***
-For django-assets, need to install this with setup.py install: https://github.com/miracle2k/webassets
-and this: https://github.com/zacharyvoase/cssmin
-
-***
-easy-install recaptcha_client  
