@@ -2,7 +2,7 @@ The following are some notes from deploying webolith on an AWS instance.
 
 ## Requirements:  
 ### Use pip and virtualenv!
-Here is my "pip freeze" file. It is recommended that you install pip, and use virtualenv to create a virtual environment for this installation. This currently has been tested and runs with Python 2.6.6 but I don't see why it wouldn't work for later versions.
+Here is my "pip freeze" file. It is recommended that you install pip, and use virtualenv to create a virtual environment for this installation. This currently has been tested and runs with Python 2.6.6 but I don't see why it wouldn't work for 2.7.
 
     BeautifulSoup==3.2.0
     Django==1.3
