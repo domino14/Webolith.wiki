@@ -11,5 +11,5 @@ added code in this commit:
 
     mysql -u root -p mypass
     for each of base_lexicon, base_word, base_alphagram:
-        delete from base___tablename___
-        load data infile '/Users/cesar/coding/webolith/dbCreator-build-desktop/{alphs,words,lex}.txt' into table base___tablename___ fields terminated by ',';
+        delete from base_tablename_
+        load data infile '/Users/cesar/coding/webolith/dbCreator-build-desktop/{alphs,words,lex}.txt' into table base_tablename_ fields terminated by ',';
