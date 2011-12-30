@@ -5,7 +5,7 @@ These are the steps I used to add the CSW12 lexicon:
     mv CSW12.trie ../words/
     mv CSW12_r.trie ../words/
     
-added code in this commit: 
+added code in this commit: https://github.com/domino14/Webolith/commit/cb3d6a4d4050499249d2d9f47542b915ade217af
     
     ./dbCreator OWL2 CSW07 CSW12   (in my dbCreator-build-desktop directory)
 
