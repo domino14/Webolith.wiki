@@ -8,3 +8,8 @@ These are the steps I used to add the CSW12 lexicon:
 added code in this commit: 
     
     ./dbCreator OWL2 CSW07 CSW12   (in my dbCreator-build-desktop directory)
+
+    mysql -u root -p mypass
+    for each of base_lexicon, base_word, base_alphagram:
+        delete from base___tablename___
+        load data infile '/Users/cesar/coding/webolith/dbCreator-build-desktop/{alphs,words,lex}.txt' into table base___tablename___ fields terminated by ',';
