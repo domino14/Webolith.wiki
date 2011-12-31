@@ -77,6 +77,7 @@ my nginx conf file:
 
     events {
         worker_connections  1024;
+        accept_mutex off; # on if worker_rpocesses > 1
     }
 
 
@@ -104,7 +105,7 @@ my nginx conf file:
         keepalive_timeout  65;
 
         #gzip  on;
-        
+    
         upstream app_server {
         	server 127.0.0.1:8000 fail_timeout=0;
         }
@@ -118,18 +119,25 @@ my nginx conf file:
 
             #access_log  logs/host.access.log  main;
 	
-	    #root /home/ec2-user/webolith_static;
+    	#root /home/ec2-user/webolith_static;
 
-	     location /static/ {
-	     # check for static file, if not found proxy to app
-	       alias /home/ec2-user/webolith_static/;
+    	 location /static/ {
+    	 # check for static file, if not found proxy to app
+    	   alias /home/ubuntu/webolith_static/;
     #	   try_files $uri @proxy_to_app;
-	       
-	     }
+	   
+    	 }
+    	 location /lists {
+    	   alias /home/ubuntu/public_html/lists;
+    	   autoindex on;
+    	 }
+    	 location /favicon.ico {
+    	   alias /home/ubuntu/favicon.ico;
+    	 }
 
-	     location / {
-	        try_files $uri @proxy_to_app;
-	     }
+    	 location / {
+    	    try_files $uri @proxy_to_app;
+    	 }
 
     #	 location /static/
     #	 {
@@ -137,13 +145,16 @@ my nginx conf file:
     # }
 
 
-	     location @proxy_to_app {
-	     	  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-		      proxy_set_header Host $http_host;
-		      proxy_redirect off;
-                      #proxy_buffering off; # turn off proxy buffering if using async workers
-		      proxy_pass http://app_server;
-		      }
+    	 location @proxy_to_app {
+    	 	  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    		  proxy_set_header Host $http_host;
+    		  proxy_redirect off;
+    		  #proxy_buffering off;
+
+    		  proxy_pass http://app_server;
+
+
+    		  }
 
         }
 
@@ -151,4 +162,3 @@ my nginx conf file:
         include /etc/nginx/conf.d/*.conf;
 
     }
-
