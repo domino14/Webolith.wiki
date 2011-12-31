@@ -18,3 +18,7 @@ then:
     python manage.py dumpdata wordwalls.namedlist > wordwalls/fixtures/namedLists.json 
 
 then copy the namedLists.json and the alphs, words, lex .txt file to the remote server and load em in!
+
+on aws server, it seems i have to do:
+
+    load data local infile '/home/ubuntu/words.txt' into table base_word fields terminated by ',';  (not just load data infile)
