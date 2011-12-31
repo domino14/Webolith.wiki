@@ -13,3 +13,8 @@ added code in this commit: https://github.com/domino14/Webolith/commit/cb3d6a4d4
     for each of base_lexicon, base_word, base_alphagram:
         delete from base_tablename_
         load data infile '/Users/cesar/coding/webolith/dbCreator-build-desktop/{alphs,words,lex}.txt' into table base_tablename_ fields terminated by ',';
+    
+then:
+    python manage.py dumpdata wordwalls.namedlist > wordwalls/fixtures/namedLists.json 
+
+then copy the namedLists.json and the alphs, words, lex .txt file to the remote server and load em in!
