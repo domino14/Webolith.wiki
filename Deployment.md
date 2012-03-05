@@ -35,7 +35,13 @@ Almost all of the above packages can be installed with pip install Django==1.3 (
 
 ### Other requirements
 
-* MySQL (yum install mysql). Create a user and a database named djAerolith and grant access to user for this database. grant all on djAerolith.* to aerolith@localhost;  
+* MySQL (yum install mysql). Create a user and a database named djAerolith and grant access to user for this database:
+    create user 'aerolith'@'localhost' identified by 'password';
+    grant all privileges on djAerolith.* to 'aerolith'@'localhost' with grant option;
+
+* If need to restore from a sql backup:
+    mysql -u aerolith -p djAerolith < backup.sql 
+
 * dbCreator needs Qt (4.7+, probably lower will work) to create the MySQL alphagram/word/lexicon "dump" files that can be loaded in with LOAD DATA INFILE. I will probably host these too in the future.
 
 ## Serving the app
