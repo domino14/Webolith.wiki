@@ -43,6 +43,10 @@ Almost all of the above packages can be installed with pip install Django==1.3 (
 
 * dbCreator needs Qt (4.7+, probably lower will work) to create the MySQL alphagram/word/lexicon "dump" files that can be loaded in with LOAD DATA INFILE. I will probably host these too in the future.
 
+## Prior to running
+
+Make sure to do a `python manage.py syncdb` and a `python manage.py migrate --fake` if this is a new code installation. Read more on South and --fake to understand why that is needed.
+
 ## Serving the app
 nginx, gunicorn:
 
