@@ -46,7 +46,7 @@ Almost all of the above packages can be installed with pip install Django==1.3 (
 
 ## Prior to running
 
-Make sure to do a `python manage.py syncdb` and a `python manage.py migrate --fake` if this is a new code installation. Read more on South and --fake to understand why that is needed.
+Make sure to do a `python manage.py syncdb` and a `python manage.py migrate app` for each South-controlled app if this is a new code installation. `app` should be replaced with `wordwalls`, `accounts`, and `tablegame` right now.
 
 ## Serving the app
 nginx, gunicorn:
