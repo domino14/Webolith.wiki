@@ -56,7 +56,7 @@ nginx, gunicorn:
 http://ericholscher.com/blog/2010/aug/16/lessons-learned-dash-easy-django-deployment/
 
 * ```python manage.py run_gunicorn --config ../gunicornConf.py --daemon```
-* ```kill -HUP \`cat /home/ec2-user/webolith/gunicorn.pid\````  to reload new configuration/new code
+* ```kill -HUP `cat /home/ec2-user/webolith/gunicorn.pid` ```  to reload new configuration/new code
 
 sudo yum install nginx  (or another way of installing nginx. you don't need nginx unless you are deploying to a web server -- for local testing, gunicorn or even Django's manage.py runserver is fine)
 
@@ -65,7 +65,7 @@ conf file is at /etc/nginx/nginx.conf
 
 to restart:  
 find pid of nginx master and send -HUP to it   
-sudo kill -HUP \`cat /var/run/nginx.pid\`  
+```sudo kill -HUP `cat /var/run/nginx.pid` ``` 
 
 my nginx conf file:
 
