@@ -21,6 +21,7 @@ Here is my "pip freeze" file. It is recommended that you install pip, and use vi
     recaptcha-client==1.0.6
     webassets==0.5
     wsgiref==0.1.2
+    redis==2.4.11
 
 Almost all of the above packages can be installed with pip install Django==1.3 (for example), EXCEPT for the following:
 
