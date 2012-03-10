@@ -36,10 +36,12 @@ Almost all of the above packages can be installed with pip install Django==1.3 (
 ### Other requirements
 
 * MySQL (yum install mysql). Create a user and a database named djAerolith and grant access to user for this database:
+    
     create user 'aerolith'@'localhost' identified by 'password';
     grant all privileges on djAerolith.* to 'aerolith'@'localhost' with grant option;
 
 * If need to restore from a sql backup:
+    
     mysql -u aerolith -p djAerolith < backup.sql 
 
 * dbCreator needs Qt (4.7+, probably lower will work) to create the MySQL alphagram/word/lexicon "dump" files that can be loaded in with LOAD DATA INFILE. I will probably host these too in the future.
@@ -53,8 +55,8 @@ nginx, gunicorn:
 
 http://ericholscher.com/blog/2010/aug/16/lessons-learned-dash-easy-django-deployment/
 
-* python manage.py run_gunicorn --config ../gunicornConf.py --daemon
-* kill -HUP \`cat /home/ec2-user/webolith/gunicorn.pid\`  to reload new configuration/new code
+* `python manage.py run_gunicorn --config ../gunicornConf.py --daemon`
+* `kill -HUP \`cat /home/ec2-user/webolith/gunicorn.pid\``  to reload new configuration/new code
 
 sudo yum install nginx  (or another way of installing nginx. you don't need nginx unless you are deploying to a web server -- for local testing, gunicorn or even Django's manage.py runserver is fine)
 
