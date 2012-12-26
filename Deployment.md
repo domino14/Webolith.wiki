@@ -14,19 +14,17 @@ Here is my "pip freeze" file. It is recommended that you install pip, and use vi
     -e git://github.com/azuer88/django-basic-apps.git@c757ee207b4e699ddf2c4cd00bb495d9a3b65ca9#egg=django_basic_apps-dev
     django-registration==0.8
     django-tagging==0.3.1
-    gunicorn==0.12.2
+    gunicorn==0.13.4
     paramiko==1.7.7.1
     pycrypto==2.3
     python-dateutil==2.0
     recaptcha-client==1.0.6
     webassets==0.5
     wsgiref==0.1.2
-    redis==2.4.11
+    redis==2.4.14
 
 Almost all of the above packages can be installed with pip install Django==1.3 (for example), EXCEPT for the following:
 
-* django-registration from https://bitbucket.org/ubernostrum/django-registration/   -- pip only has 0.7 as of this writing, but you need 0.8-alpha-1 for post-registration signals
-* django-basic-apps: this is a fork with a different setup.py file. These apps are only used for the blog app. If you wish to have a stand-alone aerolith app, you'll need to remove the blog app from the INSTALLED_APPS in settings.py
 * MySQL-python might give you some problems if you're on a Mac, but hopefully not. I think your Python and MySQL installations should have the same architecture (32 or 64 bit). If they don't, you might have to do some lipo nonsense. (http://stackoverflow.com/questions/2088569/how-do-i-force-python-to-be-32-bit-on-snow-leopard-and-other-32-bit-64-bit-questi/3059113#3059113) Also, if it doesn't install with pip you might have to install from source and change the site.cfg file to point at your mysql_config.
 
 
