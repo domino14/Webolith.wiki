@@ -35,8 +35,10 @@ Almost all of the above packages can be installed with pip install Django==1.3 (
 
 * MySQL (yum install mysql). Create a user and a database named djAerolith and grant access to user for this database:
     
-```create user 'aerolith'@'localhost' identified by 'password';
-grant all privileges on djAerolith.* to 'aerolith'@'localhost' with grant option;```
+```text
+create user 'aerolith'@'localhost' identified by 'password';
+grant all privileges on djAerolith.* to 'aerolith'@'localhost' with grant option;
+```
 
 * If need to restore from a sql backup:
     
