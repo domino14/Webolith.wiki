@@ -1,3 +1,5 @@
+NOTE: The following is extremely out of date. We use Kubernetes now.
+
 The following are some notes from deploying webolith on an AWS instance, as well as general setup info.
 
 ## Requirements:  
