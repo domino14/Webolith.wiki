@@ -1,3 +1,5 @@
+# Note: This is very out of date
+
 These are the steps I used to add the CSW12 lexicon:
 
     wget http://svn.pietdepsi.com/repos/projects/zyzzyva/trunk/data/words/British/CSW12.txt (thanks Michael!)
