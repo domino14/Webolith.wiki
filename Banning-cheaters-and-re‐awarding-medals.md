@@ -14,3 +14,5 @@ Delete all the medals for that day:
 Mark those challenges as unawarded:
 
 `DailyChallengeLeaderboard.objects.filter(challenge__date='20240817', challenge__lexicon__lexiconName='NWL23').update(medalsAwarded=False)`
+
+Medals will be re-awarded a bit after midnight PST.
