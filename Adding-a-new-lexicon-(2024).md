@@ -4,3 +4,4 @@
 - run `./manage.py loaddata test/lexica.yaml`, `./manage.py migrate_default_lexica` and `./manage.py migrate_list_lexica` management scripts; run these, as well as the `./manage.py genNamedLists` management script.
    - `kubectl exec -it po <webolith-pod>` (after deploying)
    - then `./manage.py loaddata ...` and so on
+- run WordVault migrate script (see word_db_server/scripts/migrations/migrate_wordvault_lexicon)
