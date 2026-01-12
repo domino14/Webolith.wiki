@@ -5,3 +5,11 @@
    - `kubectl exec -it po <webolith-pod>` (after deploying)
    - then `./manage.py loaddata ...` and so on
 - run WordVault migrate script (see word_db_server/scripts/migrations/migrate_wordvault_lexicon)
+
+```
+cd scripts/migrations/migrate_wordvault_lexicon/
+go build
+kubectl cp migrate_wordvault_lexicon word-db-server-deployment-7c9f7f894c-pmr5s:.
+kubectl exec -it word-db-server-deployment-7c9f7f894c-pmr5s -- bash
+./migrate_wordvault_lexicon Deutsch RD29
+```
