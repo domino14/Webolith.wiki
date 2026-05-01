@@ -5,24 +5,25 @@
 ```python                                                                                                                                                                    
   from wordwalls.models import Medal, DailyChallengeLeaderboardEntry, DailyChallengeLeaderboard
                                                                                                                                                                                                 
-  CHEATING_START = '2016-07-18'                                                                               
+  CHEATING_START = '2016-07-18'         
+  CHEATER = 'username'                                                                      
                                                                                                                                                                                                 
   # Collect affected board IDs BEFORE deleting entries                                                                                                                                          
   affected_board_ids = list(
       DailyChallengeLeaderboardEntry.objects.filter(
-          user__username='master2002',
+          user__username=CHEATER,
           board__challenge__date__gte=CHEATING_START                                                                                                                                            
       ).values_list('board_id', flat=True).distinct()
   )                                                                                                                                                                                             
   print(f"Affected challenges: {len(affected_board_ids)}")
 
-  # Delete master2002's medals (all time — account is being banned)                                                                                                                             
-  deleted, _ = Medal.objects.filter(user__username='master2002').delete()
+  # Delete CHEATER's medals (all time — account is being banned)                                                                                                                             
+  deleted, _ = Medal.objects.filter(user__username=CHEATER).delete()
   print(f"Deleted medals: {deleted}")                                                                                                                                                           
                   
   # Delete leaderboard entries from cheating start date onward                                                                                                                                  
   deleted, _ = DailyChallengeLeaderboardEntry.objects.filter(
-      user__username='master2002',                                                                                                                                                              
+      user__username=CHEATER,                                                                                                                                                              
       board__challenge__date__gte=CHEATING_START
   ).delete()                                                                                                                                                                                    
   print(f"Deleted entries: {deleted}")
