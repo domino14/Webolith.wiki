@@ -1,18 +1,37 @@
-- Delete their name from the admin console (more accurately, make it inactive)
-- In the django shell:
+  Step 1: Deactivate the user in the admin console (mark inactive, don't delete)
+                                                                                                                                                                                                
+  Step 2: In the Django shell:
+                            
+```python                                                                                                                                                                    
+  from wordwalls.models import Medal, DailyChallengeLeaderboardEntry, DailyChallengeLeaderboard
+                                                                                                                                                                                                
+  CHEATING_START = '2016-07-18'                                                                               
+                                                                                                                                                                                                
+  # Collect affected board IDs BEFORE deleting entries                                                                                                                                          
+  affected_board_ids = list(
+      DailyChallengeLeaderboardEntry.objects.filter(
+          user__username='master2002',
+          board__challenge__date__gte=CHEATING_START                                                                                                                                            
+      ).values_list('board_id', flat=True).distinct()
+  )                                                                                                                                                                                             
+  print(f"Affected challenges: {len(affected_board_ids)}")
 
-`from wordwalls.models import Medal, DailyChallengeLeaderboardEntry, DailyChallengeLeaderboard`
-
-`Medal.objects.filter(user__username='AerolithBot').delete()`
-
-`DailyChallengeLeaderboardEntry.objects.filter(user__username='AerolithBot').delete()`
-
-Delete all the medals for that day:
-
-`Medal.objects.filter(leaderboard__challenge__date='20240817', leaderboard__challenge__lexicon__lexiconName='NWL23').delete()`
-
-Mark those challenges as unawarded:
-
-`DailyChallengeLeaderboard.objects.filter(challenge__date='20240817', challenge__lexicon__lexiconName='NWL23').update(medalsAwarded=False)`
-
-Medals will be re-awarded a bit after midnight PST.
+  # Delete master2002's medals (all time — account is being banned)                                                                                                                             
+  deleted, _ = Medal.objects.filter(user__username='master2002').delete()
+  print(f"Deleted medals: {deleted}")                                                                                                                                                           
+                  
+  # Delete leaderboard entries from cheating start date onward                                                                                                                                  
+  deleted, _ = DailyChallengeLeaderboardEntry.objects.filter(
+      user__username='master2002',                                                                                                                                                              
+      board__challenge__date__gte=CHEATING_START
+  ).delete()                                                                                                                                                                                    
+  print(f"Deleted entries: {deleted}")
+                                                                                                                                                                                                
+  # Mark ONLY those specific challenges for re-award (not all challenges that day)                                                                                                              
+  updated = DailyChallengeLeaderboard.objects.filter(
+      id__in=affected_board_ids                                                                                                                                                                 
+  ).update(medalsAwarded=False)
+  print(f"Leaderboards queued for re-award: {updated}")
+```                                         
+                                                                                                                                                       
+  Medals re-award automatically a bit after midnight PST.                
